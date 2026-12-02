@@ -1,5 +1,5 @@
 const SQUARE_COUNT = 3;
-const TIMER_SPEED = 100;
+const TIMER_SPEED = 20;
 const SPEED = 2;
 //First Square
 const firstSquare = document.querySelector("#square");
@@ -32,9 +32,14 @@ Array.from(box.children).forEach(
         setInterval(() => {
             if (x <= 0 || x >= 450) {
                 dx *= -1;
+                element.style.backgroundColor = getColor();
+                element.style.borderColor = getColor();
+
             }
             if (y <= 0 || y >= 350) {
                 dy *= -1;
+                element.style.backgroundColor = getColor();
+                element.style.borderColor = getColor();
             }
             x = x + dx;
             y = y + dy;
@@ -43,3 +48,11 @@ Array.from(box.children).forEach(
         }, TIMER_SPEED);
     }
 )
+
+function getColor() {
+    let red=parseInt(Math.random()*256);
+    let green=parseInt(Math.random()*256);
+    let blue=parseInt(Math.random()*256);
+
+    return `rgb(${red}, ${green}, ${blue})`;
+}
