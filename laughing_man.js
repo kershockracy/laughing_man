@@ -10,6 +10,9 @@ firstSquare.style.top = "175px";
 firstSquare.addEventListener("click", () => {
     alert("OMG YOU CLICKED ME");
 });
+firstSquare.addEventListener("mouseover", () => {
+    firstSquare.style.backgroundColor = getColor();
+});
 
 //All other Squares
 let box = document.querySelector("#box");
